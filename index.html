@@ -23,7 +23,7 @@ function slut(){clearInterval(k);if(p){p.destroy();p=null}$('ram').innerHTML='<d
 function spela(){if(!ok||!window.YT||!YT.Player)return;clearInterval(k);if(p)p.destroy();$('ram').innerHTML='<div id="p"></div>';$('s').textContent='';
  p=new YT.Player('p',{videoId:v,playerVars:{start:a,end:z,autoplay:1,playsinline:1,rel:0},events:{
   onStateChange:e=>{if(e.data===0)slut()},onError:()=>{$('s').textContent='Filmen gick inte att spela här.'}}});
- k=setInterval(()=>{if(p&&p.getCurrentTime&&p.getCurrentTime()>=z)slut()},200)}
+ k=setInterval(()=>{if(p&&p.getPlayerState&&p.getPlayerState()===1&&p.getCurrentTime()>=z)slut()},200)}
 window.onYouTubeIframeAPIReady=spela;$('igen').onclick=spela;
 $('stang').onclick=()=>{window.close();$('s').textContent='Stäng fliken för att gå tillbaka till guiden.'};
 if(ok){const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.append(s)}else $('s').textContent='Länken saknar film eller tider.';
